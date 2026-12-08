@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { fields } from '../domain/records'
-import type { Item } from '../core/types'
+import { FACE_OPTIONS } from '../domain/faces'
+import type { FaceStatus, Item } from '../core/types'
 import FieldInput from './FieldInput.vue'
 
 const props = defineProps<{ source: Item; onSave: (item: Item) => string; onRemove: (id: string) => string }>()
 const emit = defineEmits<{ close: [] }>()
-const item = ref({ ...props.source, values: { ...props.source.values } })
+type EditableItem = Item & { face: FaceStatus }
+const item = ref<EditableItem>({ ...props.source, values: { ...props.source.values }, face: props.source.face ?? 'unassigned' })
 const confirm = ref(false)
 const error = ref('')
 const dialog = ref<HTMLElement>()
@@ -29,6 +31,12 @@ function finish(message: string) {
       <form class="form-grid" novalidate @submit.prevent="finish(onSave(item))">
         <label class="field"><span>记录名称</span><input v-model="item.name" /></label>
         <label class="field"><span>记录分组</span><input v-model="item.group" /></label>
+        <label class="field"><span>墙面分面 <small>街角两面墙各定一个消失点；拿不准选「侧面待定」</small></span>
+          <select v-model="item.face" name="face">
+            <option v-for="option in FACE_OPTIONS" :key="option.value" :value="option.value">{{ option.label }}（{{ option.hint }}）</option>
+            <option v-if="item.face === 'unassigned'" value="unassigned">旧稿待分面（请重新选择左墙 / 右墙 / 侧面待定）</option>
+          </select>
+        </label>
         <div class="form-grid compact"><FieldInput v-for="field in fields" :key="field.key" :field="field"
           :value="item.values[field.key] ?? ''" @change="item.values[field.key] = $event" /></div>
         <label class="field"><span>备注</span><textarea v-model="item.note" rows="2" /></label>

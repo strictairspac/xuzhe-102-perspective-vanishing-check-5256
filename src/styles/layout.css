@@ -40,7 +40,7 @@ html[data-industry="3"] .hero-figure { background: color-mix(in oklch, var(--acc
 .form-grid { display: grid; gap: 13px; }
 .form-grid.compact { grid-template-columns: repeat(2,minmax(0,1fr)); }
 .form-wide { grid-column: 1 / -1; }
-.filters { display: grid; gap: 14px; grid-template-columns: 2fr minmax(130px,.8fr) auto; align-items: end; margin-bottom: 16px; }
+.filters { display: grid; gap: 14px; grid-template-columns: 2fr minmax(120px,.8fr) minmax(120px,.8fr) auto; align-items: end; margin-bottom: 16px; }
 .table-scroll { overflow: auto; border: 1px solid var(--line); }
 .table-scroll table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: 14px; white-space: nowrap; }
 .table-scroll th, .table-scroll td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--line); }

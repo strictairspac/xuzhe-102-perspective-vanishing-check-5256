@@ -1,6 +1,7 @@
 .metrics { margin: 15px 0 0; display: grid; grid-template-columns: repeat(auto-fit,minmax(112px,1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
 .metric { background: var(--panel); padding: 14px; }
 .metric strong { display: block; color: var(--accent); margin: 2px 0; font: 600 clamp(19px,2vw,30px) var(--code); overflow-wrap: anywhere; }
+.metric strong.compact { font-size: clamp(15px, 1.35vw, 21px); line-height: 1.3; letter-spacing: -.02em; }
 .metric dt { font-size: 13px; color: var(--muted); }
 .metric dd { margin: 0; }
 .metric dd small { line-height: 1.3; display: block; }
@@ -44,3 +45,50 @@
 .comparison-group th, .comparison-group td { padding: .6rem .35rem; text-align: start; vertical-align: top; overflow-wrap: anywhere; }
 .comparison-group tbody tr { border-top: 1px solid var(--line); }
 .comparison-group .pill { margin-block: .2rem; }
+
+.plot-diagram .plot-path-label {
+  font: 600 10px var(--heading);
+  fill: var(--fg);
+  paint-order: stroke;
+  stroke: var(--panel);
+  stroke-width: 3px;
+  stroke-linejoin: round;
+}
+
+/* 双面校稿单 */
+.corner-sheet { display: grid; gap: 14px; }
+.corner-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 14px; }
+.corner-head h2 { margin-bottom: 6px; }
+.corner-conclusion { margin-bottom: 0; font-size: 14px; }
+.horizon-box { background: var(--bg); border: 1px solid var(--line); padding: 14px 16px; }
+.horizon-box h3, .pending-box h3 { font-size: 15px; margin-bottom: 8px; }
+.horizon-method { font-size: 13.5px; margin-bottom: 10px; }
+.horizon-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(168px, 1fr)); gap: 12px; margin: 0 0 10px; }
+.horizon-grid dt { font-size: 12px; color: var(--muted); margin-bottom: 3px; }
+.horizon-grid dd { margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 7px; font: 600 17px var(--code); color: var(--fg); }
+.horizon-note { font-size: 12.5px; margin-bottom: 0; color: var(--muted); }
+.face-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 12px; }
+.face-card { border: 1px solid var(--line); background: var(--bg); padding: 14px 16px; display: grid; gap: 7px; align-content: start; }
+.face-card header { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.face-card header h3 { margin: 0; }
+.face-vp { margin: 0; font: 600 16px var(--code); color: var(--accent); }
+.face-message { margin: 0; font-size: 12.5px; }
+.face-stats { margin: 0; padding-left: 18px; display: grid; gap: 3px; font-size: 12.5px; color: var(--muted); }
+.pending-box { border-top: 1px solid var(--line); padding-top: 14px; }
+.pending-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.pending-list li { display: flex; gap: 10px; align-items: flex-start; }
+.pending-list .pill { margin-top: 2px; flex: none; }
+.pending-body strong { font-size: 14px; }
+.pending-body small { display: block; font-family: var(--code); font-size: 11.5px; color: var(--muted); }
+.pending-body p { margin: 3px 0 0; font-size: 12.5px; }
+
+/* 工作台分面勾选组 */
+.face-checklist { max-height: 320px; padding: 8px 10px; }
+.face-group { border: 1px solid var(--line); background: var(--bg); padding: 8px 10px; margin-bottom: 8px; }
+.face-group:last-child { margin-bottom: 0; }
+.face-group-head { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-bottom: 5px; }
+.face-group-head small { font-size: 12px; }
+.face-line { display: flex; align-items: center; gap: 8px; padding: 2px 0; font-size: 13px; }
+.face-line-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.face-line code { font: 11px var(--code); color: var(--muted); }
+.form-hint { font-size: 12.5px; color: var(--muted); margin: 10px 0 0; }

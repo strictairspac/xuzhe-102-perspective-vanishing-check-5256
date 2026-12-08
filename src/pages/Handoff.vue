@@ -34,8 +34,8 @@ function choose(id: string) {
           <p v-if="signed" class="signed-note">{{ signed.note }}<br /><small>{{ rowTime(signed.at) }}</small></p>
           <label v-else class="field"><span>交接说明</span><textarea v-model="note" rows="3" :disabled="app.state.role !== 'reviewer'" /></label>
           <div class="actions action-row">
-            <AppButton v-if="!signed" primary :disabled="app.state.role !== 'reviewer'" @click="error = workspace.sign(run.id, note)">{{ meta.handoff }}</AppButton>
-            <AppButton :disabled="!signed || app.state.role === 'reader'" @click="exportHandoff(run, signed)">导出凭证</AppButton>
+            <AppButton v-if="!signed" primary :disabled="app.state.role !== 'reviewer'" data-testid="sign-button" @click="error = workspace.sign(run.id, note)">{{ meta.handoff }}</AppButton>
+            <AppButton :disabled="!signed || app.state.role === 'reader'" data-testid="export-button" @click="exportHandoff(run, signed)">导出凭证</AppButton>
           </div>
           <p v-if="error" class="feedback" role="alert">{{ error }}</p>
           <p v-if="!signed && app.state.role !== 'reviewer'">请切换到复核员签发。</p>

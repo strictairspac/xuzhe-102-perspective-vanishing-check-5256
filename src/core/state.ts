@@ -3,6 +3,7 @@ import { controls } from '../domain/controls'
 import { readState, writeState } from './storage'
 import { evaluate } from '../domain/analysis'
 import { validateFields } from './validation'
+import { normalizeFace } from '../domain/faces'
 import type { Item, Parameters, Role, Snapshot, State } from './types'
 
 export function createWorkspace() {
@@ -27,7 +28,13 @@ export function createWorkspace() {
     role(role: Role) { return commit({ ...current, role }) },
     save(source: Item) {
       if (current.role !== 'operator') return '当前身份仅可查看原始记录。'
-      const item = { ...source, name: source.name.trim(), group: source.group.trim(), values: { ...source.values } }
+      const item: Item = {
+        ...source,
+        name: source.name.trim(),
+        group: source.group.trim(),
+        values: { ...source.values },
+        face: normalizeFace(source.face ?? (source.values.face as unknown)),
+      }
       if (!item.name || !item.group) return '请填写记录名称和分组。'
       const error = validateFields(fields, item.values)
       if (error) return error

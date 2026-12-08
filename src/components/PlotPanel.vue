@@ -39,7 +39,17 @@ const rows = computed(() => {
       </g>
       <template v-for="(path, index) in plot.layout.paths" :key="'path-' + index">
         <polygon v-if="path.filled" :points="path.points.map(point => point.join(',')).join(' ')" :fill="path.color" />
-        <polyline v-else :data-tone="path.tone" :points="path.points.map(point => point.join(',')).join(' ')" />
+        <polyline v-else :data-tone="path.tone" :points="path.points.map(point => point.join(',')).join(' ')"
+          :style="{
+            ...(path.color ? { stroke: path.color } : {}),
+            ...(path.strokeWidth ? { strokeWidth: path.strokeWidth + 'px' } : {}),
+            ...(path.opacity !== undefined ? { opacity: path.opacity } : {}),
+          }"
+          :stroke-dasharray="path.dash" />
+        <text v-if="path.label" class="plot-path-label"
+          :x="(path.labelAt ?? path.points[0])[0]" :y="(path.labelAt ?? path.points[0])[1]"
+          :text-anchor="path.anchor ?? 'start'"
+          :style="path.color ? { fill: path.color } : undefined">{{ path.label }}</text>
       </template>
     </svg>
     <p v-if="!plot.marks.length && !plot.layout">当前输入没有可绘制的数据。</p>

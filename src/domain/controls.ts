@@ -18,32 +18,56 @@ export const controls: Field[] = [
     "min": 1,
     "max": 1000,
     "step": 1
+  },
+  {
+    "key": "referenceY",
+    "label": "讲师参考水平线 y",
+    "type": "number",
+    "unit": "px",
+    "min": -1000,
+    "max": 2000,
+    "step": 1
+  },
+  {
+    "key": "referenceBand",
+    "label": "参考线手绘误差带",
+    "type": "number",
+    "unit": "px",
+    "min": 0,
+    "max": 100,
+    "step": 0.5
   }
 ]
 
 export const scenarios: Scenario[] = [
   {
     "name": "课堂讲评",
-    "description": "容许手绘端点有一定偏差。",
+    "description": "容许手绘端点与参考线有数像素偏差。",
     "values": {
       "limit": 40,
-      "minimum": 10
+      "minimum": 10,
+      "referenceY": 156,
+      "referenceBand": 6
     }
   },
   {
     "name": "印刷校稿",
-    "description": "检测精修阶段的像素偏差。",
+    "description": "检测精修阶段的像素偏差；参考线误差不退回准线。",
     "values": {
       "limit": 4,
-      "minimum": 10
+      "minimum": 10,
+      "referenceY": 156,
+      "referenceBand": 6
     }
   },
   {
     "name": "短线降噪",
-    "description": "只保留跨越较长画幅的结构边。",
+    "description": "只保留跨越较长画幅的结构边，待定短线仍留在校稿单。",
     "values": {
       "limit": 10,
-      "minimum": 160
+      "minimum": 160,
+      "referenceY": 156,
+      "referenceBand": 6
     }
   }
 ]
